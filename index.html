@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login con Verificación</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <main class="contenedor">
+
+    <!-- Pantalla 1: Login -->
+    <section id="pantalla-login" class="tarjeta">
+      <h1>Iniciar sesión</h1>
+      <p class="subtitulo">Ingresá tus credenciales para continuar</p>
+
+      <form id="form-login" novalidate>
+        <div class="campo">
+          <label for="usuario">Usuario</label>
+          <input type="text" id="usuario" name="usuario" placeholder="Ingresá tu usuario" autocomplete="username">
+          <span class="error" id="error-usuario"></span>
+        </div>
+
+        <div class="campo">
+          <label for="contrasena">Contraseña</label>
+          <input type="password" id="contrasena" name="contrasena" placeholder="Ingresá tu contraseña" autocomplete="current-password">
+          <span class="error" id="error-contrasena"></span>
+        </div>
+
+        <button type="submit" class="boton">Iniciar sesión</button>
+      </form>
+    </section>
+
+    <!-- Pantalla 2: Verificación de código -->
+    <section id="pantalla-verificacion" class="tarjeta oculto">
+      <h1>Verificá tu identidad</h1>
+      <p class="subtitulo">
+        Enviamos un código de 6 dígitos por SMS al número
+        <strong id="telefono-enmascarado">+593 9 **** 5678</strong>
+      </p>
+
+      <form id="form-verificacion" novalidate>
+        <div class="campo">
+          <label for="codigo">Código de verificación</label>
+          <input type="text" id="codigo" name="codigo" placeholder="000000" maxlength="6" inputmode="numeric">
+          <span class="error" id="error-codigo"></span>
+        </div>
+
+        <button type="submit" class="boton">Verificar</button>
+        <button type="button" id="boton-volver" class="boton boton-secundario">Volver</button>
+      </form>
+    </section>
+
+    <!-- Pantalla 3: Éxito -->
+    <section id="pantalla-exito" class="tarjeta oculto">
+      <h1>¡Bienvenido!</h1>
+      <p class="subtitulo">Tu identidad fue verificada correctamente.</p>
+      <button type="button" id="boton-reiniciar" class="boton">Volver al inicio</button>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
