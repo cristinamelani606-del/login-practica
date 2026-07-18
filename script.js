@@ -45,8 +45,22 @@ formLogin.addEventListener('submit', (evento) => {
     esValido = false;
   }
 
-  if (campoContrasena.value.trim() === '') {
+  const contrasena = campoContrasena.value;
+
+  if (contrasena.trim() === '') {
     marcarError(campoContrasena, errorContrasena, 'Ingresá tu contraseña');
+    esValido = false;
+  } else if (contrasena.length < 8) {
+    marcarError(campoContrasena, errorContrasena, 'La contraseña debe tener al menos 8 caracteres');
+    esValido = false;
+  } else if (!/[A-Z]/.test(contrasena)) {
+    marcarError(campoContrasena, errorContrasena, 'La contraseña debe tener al menos una mayúscula');
+    esValido = false;
+  } else if (!/[0-9]/.test(contrasena)) {
+    marcarError(campoContrasena, errorContrasena, 'La contraseña debe tener al menos un número');
+    esValido = false;
+  } else if (!/[!@#$%^&*(),.?":{}|<>]/.test(contrasena)) {
+    marcarError(campoContrasena, errorContrasena, 'La contraseña debe tener al menos un carácter especial');
     esValido = false;
   }
 
