@@ -6,7 +6,7 @@ const formLogin = document.getElementById('form-login');
 const formVerificacion = document.getElementById('form-verificacion');
 
 const campoUsuario = document.getElementById('usuario');
-// const campoContrasena = document.getElementById('contrasena');
+const campoContrasena = document.getElementById('contrasena');
 const campoCodigo = document.getElementById('codigo');
 
 const errorUsuario = document.getElementById('error-usuario');
